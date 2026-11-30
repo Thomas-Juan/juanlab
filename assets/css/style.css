@@ -235,7 +235,7 @@ h2 { font-size: clamp(1.85rem, 3.1vw, 2.5rem); }
    Sections
    ========================================================================== */
 
-.section { padding-block: clamp(9rem, 17vw, 14.5rem); }
+.section { padding-block: clamp(2.75rem, 5vw, 4rem); }
 .section--alt { background: var(--paper-2); }
 .section-head { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); max-width: 720px; }
 .section-head .lede { margin-top: .75rem; }
@@ -309,7 +309,7 @@ h2 { font-size: clamp(1.85rem, 3.1vw, 2.5rem); }
 .soon p { font-family: var(--display); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.01em; }
 
 /* a short band: heading on the left, the locked card on the right */
-.section--band { padding-block: clamp(7rem, 12.5vw, 10.5rem); border-bottom: 1px solid var(--line); }
+.section--band { padding-block: clamp(2rem, 3.5vw, 2.75rem); border-bottom: 1px solid var(--line); }
 .band-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
@@ -561,7 +561,7 @@ a.pub-title:hover { color: var(--coral-dark); text-decoration: underline; text-d
 .join {
   position: relative;
   background: linear-gradient(180deg, var(--paper) 0%, #f7d6b6 60%, #f2b58f 100%);
-  padding-block: clamp(9rem, 17vw, 14.5rem) 0;
+  padding-block: clamp(2.75rem, 5vw, 4rem) 0;
 }
 .join-inner {
   display: grid;
@@ -673,3 +673,10 @@ a.pub-title:hover { color: var(--coral-dark); text-decoration: underline; text-d
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .mosaic img, .avatar { transition: none; }
 }
+
+/* ---------- Section transitions ----------
+   Each section starts with a hairline and a short coral-to-turquoise marker, and
+   the alternating sections differ more in tone, so the breaks are clear. */
+.section { position: relative; border-top: 1px solid var(--line); }
+.section::before { content: ""; position: absolute; top: -1px; left: 50%; width: 144px; height: 4px; transform: translateX(-50%); border-radius: 0 0 4px 4px; background: linear-gradient(90deg, var(--coral), var(--turquoise)); }
+.section--alt, #training { background: #eee1ca; box-shadow: inset 0 22px 26px -26px rgba(31, 27, 51, 0.24), inset 0 -22px 26px -26px rgba(31, 27, 51, 0.24); }
